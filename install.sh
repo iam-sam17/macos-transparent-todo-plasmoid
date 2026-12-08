@@ -9,7 +9,7 @@ ALT_DIR="$HOME/.local/share/plasma/plasmoids/org.kde.plasma.macosreminders"
 
 echo "=========================================================="
 echo "  Installing macOS Floating Reminders for KDE Plasma 6... "
-echo "  Version: 2.0.0 (Native Subtasks, Categories, Settings)  "
+echo "  Version: 2.0.1 (Native Subtasks, Categories, Settings)  "
 echo "=========================================================="
 
 mkdir -p "$HOME/.local/share/plasma/plasmoids"
@@ -39,5 +39,5 @@ if command -v qdbus6 &>/dev/null; then
 fi
 
 echo ""
-echo "🎉 macOS Floating Reminders v2.0.0 successfully installed!"
+echo "🎉 macOS Floating Reminders v2.0.1 successfully installed!"
 echo "💡 If changes don't appear immediately, run: systemctl --user restart plasma-plasmashell.service"

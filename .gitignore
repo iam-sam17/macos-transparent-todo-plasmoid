@@ -1,4 +1,7 @@
 *.plasmoid
+*.plasmoid.sha256
+dist/
+.test-pkgroot/
 .directory
 *~
 *.swp

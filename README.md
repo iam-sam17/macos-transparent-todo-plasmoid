@@ -3,7 +3,7 @@
 [![KDE Plasma](https://img.shields.io/badge/KDE%20Plasma-6.0+-blue?style=flat-square&logo=kde&logoColor=white)](https://kde.org/plasma-desktop/)
 [![Qt](https://img.shields.io/badge/Qt-6.8+-41CD52?style=flat-square&logo=qt&logoColor=white)](https://www.qt.io/)
 [![Platform](https://img.shields.io/badge/Platform-Arch%20Linux%20%7C%20Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white)](https://archlinux.org)
-[![Version](https://img.shields.io/badge/Version-v2.0.0-orange?style=flat-square)](https://github.com/iam-sam17/macos-transparent-todo-plasmoid)
+[![Version](https://img.shields.io/badge/Version-v2.0.1-orange?style=flat-square)](https://github.com/iam-sam17/macos-transparent-todo-plasmoid/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](./LICENSE)
 
 A frameless, floating macOS-style Reminders & To-Do List widget built natively for **KDE Plasma 6 (Wayland and X11)**. Engineered with QtQuick, Kirigami, and Plasma 6 Applet APIs, delivering 100% transparent desktop integration with nested subtasks, customizable categories, native KDE configuration dialog (KCM), priority-based auto-sorting, and dual-layer local persistence.
@@ -67,7 +67,19 @@ Right-click the widget and select **Configure macOS Floating Reminders...** to a
 
 ## Installation & Deployment
 
-### Method 1: Automated Script (Recommended)
+### Method 1: Pre-Built `.plasmoid` Package (Recommended)
+
+Download the latest `.plasmoid` bundle from [GitHub Releases](https://github.com/iam-sam17/macos-transparent-todo-plasmoid/releases/latest), then install or upgrade it with `kpackagetool6`:
+
+```bash
+# Clean install
+kpackagetool6 --type Plasma/Applet --install macos-floating-reminders-v2.0.1.plasmoid
+
+# Upgrade existing install
+kpackagetool6 --type Plasma/Applet --upgrade macos-floating-reminders-v2.0.1.plasmoid
+```
+
+### Method 2: Automated Script
 
 Clone the repository and run the automated installer:
 
@@ -83,9 +95,9 @@ chmod +x install.sh
 > ./install.sh --dev
 > ```
 
-### Method 2: Plasma Package Tool (`kpackagetool6`)
+### Method 3: Install from Source (`kpackagetool6`)
 
-Install or upgrade the package directly using KDE's native tool:
+Install or upgrade the package directly from the cloned repository using KDE's native tool:
 
 ```bash
 # Clean install
@@ -95,7 +107,7 @@ kpackagetool6 --type Plasma/Applet --install .
 kpackagetool6 --type Plasma/Applet --upgrade .
 ```
 
-### Method 3: Manual Deployment / Symlink
+### Method 4: Manual Deployment / Symlink
 
 ```bash
 mkdir -p ~/.local/share/plasma/plasmoids/
@@ -108,6 +120,17 @@ To refresh Plasma Shell without restarting your desktop session:
 qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.refreshCurrentShell
 # Or restart service:
 systemctl --user restart plasma-plasmashell.service
+```
+
+---
+
+## Uninstallation
+
+Remove the widget cleanly using `kpackagetool6`:
+
+```bash
+kpackagetool6 --type Plasma/Applet --remove org.minhaz.macos.transparent.todo
+qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.refreshCurrentShell
 ```
 
 ---
@@ -143,6 +166,7 @@ macos-transparent-todo-plasmoid/
 │       ├── configGeneral.qml # Native Plasma appearance configuration GUI
 │       └── main.qml        # Core Plasma 6 widget with subtasks & categories
 ├── install.sh              # Smart deployment script with dev-symlink & cache refresh
+├── package.sh              # Clean .plasmoid bundle & SHA256 generator
 ├── metadata.json           # Plasma 6 applet descriptor & KPlugin metadata
 ├── LICENSE                 # MIT License
 └── README.md               # Technical documentation
@@ -151,6 +175,11 @@ macos-transparent-todo-plasmoid/
 ---
 
 ## Changelog
+
+### v2.0.1 (2026-12-08)
+* **Lightweight `.plasmoid` Packaging:** Added `package.sh` to build clean, minimal `.plasmoid` bundles (excluding preview image bloat) with SHA-256 checksums.
+* **Metadata Cleanup:** Removed placeholder local email from `metadata.json` (`KPlugin.Authors[].Email` is optional in Plasma 6).
+* **Community & Docs:** Added KDE Plasma 6 bug/feature GitHub issue templates, pre-built `.plasmoid` installation steps, and an `Uninstallation` guide.
 
 ### v2.0.0 (2026-10-17)
 * **Nested Subtasks Engine:** Added multi-tier subtask hierarchy with individual completion toggles and priority indicators.

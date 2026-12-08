@@ -2,7 +2,6 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "minhaz@local",
                 "Name": "Minhaz"
             }
         ],
@@ -12,7 +11,7 @@
         "Id": "org.minhaz.macos.transparent.todo",
         "License": "MIT",
         "Name": "macOS Floating Reminders",
-        "Version": "2.0.0",
+        "Version": "2.0.1",
         "Website": "https://github.com/iam-sam17/macos-transparent-todo-plasmoid"
     },
     "KPackageStructure": "Plasma/Applet",
