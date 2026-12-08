@@ -9,10 +9,18 @@
 A frameless, floating macOS-style Reminders & To-Do List widget built natively for **KDE Plasma 6 (Wayland and X11)**. Engineered with QtQuick, Kirigami, and Plasma 6 Applet APIs, delivering 100% transparent desktop integration with nested subtasks, customizable categories, native KDE configuration dialog (KCM), priority-based auto-sorting, and dual-layer local persistence.
 
 <p align="center">
-  <img src="assets/preview_dark.png" alt="macOS Floating Reminders on Dark Wallpaper" width="46%" />
-  &nbsp;&nbsp;
-  <img src="assets/preview_light.png" alt="macOS Floating Reminders on Light Wallpaper" width="46%" />
+  <img src="assets/demo.gif" alt="macOS Floating Reminders Live Demo" width="420" />
 </p>
+
+<details>
+  <summary>Static Previews (Dark &amp; Light Wallpapers)</summary>
+  <br />
+  <p align="center">
+    <img src="assets/preview_dark.png" alt="macOS Floating Reminders on Dark Wallpaper" width="46%" />
+    &nbsp;&nbsp;
+    <img src="assets/preview_light.png" alt="macOS Floating Reminders on Light Wallpaper" width="46%" />
+  </p>
+</details>
 
 ---
 
@@ -156,6 +164,7 @@ qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.refreshCurrentShell
 ```text
 macos-transparent-todo-plasmoid/
 ├── assets/
+│   ├── demo.gif            # Live interaction & transparency demo
 │   ├── preview_dark.png    # Dark wallpaper floating preview
 │   └── preview_light.png   # Light wallpaper dynamic contrast preview
 ├── contents/
