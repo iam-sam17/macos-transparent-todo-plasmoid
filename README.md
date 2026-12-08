@@ -4,6 +4,7 @@
 [![Qt](https://img.shields.io/badge/Qt-6.8+-41CD52?style=flat-square&logo=qt&logoColor=white)](https://www.qt.io/)
 [![Platform](https://img.shields.io/badge/Platform-Arch%20Linux%20%7C%20Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white)](https://archlinux.org)
 [![Version](https://img.shields.io/badge/Version-v2.0.1-orange?style=flat-square)](https://github.com/iam-sam17/macos-transparent-todo-plasmoid/releases/latest)
+[![KDE Store](https://img.shields.io/badge/KDE%20Store-Available-1D99F3?style=flat-square&logo=kde&logoColor=white)](https://store.kde.org/p/2383754/)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](./LICENSE)
 
 A frameless, floating macOS-style Reminders & To-Do List widget built natively for **KDE Plasma 6 (Wayland and X11)**. Engineered with QtQuick, Kirigami, and Plasma 6 Applet APIs, delivering 100% transparent desktop integration with nested subtasks, customizable categories, native KDE configuration dialog (KCM), priority-based auto-sorting, and dual-layer local persistence.
@@ -75,7 +76,17 @@ Right-click the widget and select **Configure macOS Floating Reminders...** to a
 
 ## Installation & Deployment
 
-### Method 1: Pre-Built `.plasmoid` Package (Recommended)
+### Method 1: KDE Store (Recommended — 1-Click)
+
+Install directly from your KDE Plasma 6 desktop without using the terminal:
+
+1. Right-click on your desktop → **Add or Manage Widgets...**
+2. Click **Get New...** → **Download New Plasma Widgets**
+3. Search for **`macOS Floating Reminders`** and click **Install**
+
+Or visit the [KDE Store Page](https://store.kde.org/p/2383754/) directly.
+
+### Method 2: Pre-Built `.plasmoid` Package
 
 Download the latest `.plasmoid` bundle from [GitHub Releases](https://github.com/iam-sam17/macos-transparent-todo-plasmoid/releases/latest), then install or upgrade it with `kpackagetool6`:
 
@@ -87,7 +98,7 @@ kpackagetool6 --type Plasma/Applet --install macos-floating-reminders-v2.0.1.pla
 kpackagetool6 --type Plasma/Applet --upgrade macos-floating-reminders-v2.0.1.plasmoid
 ```
 
-### Method 2: Automated Script
+### Method 3: Automated Script
 
 Clone the repository and run the automated installer:
 
@@ -103,7 +114,7 @@ chmod +x install.sh
 > ./install.sh --dev
 > ```
 
-### Method 3: Install from Source (`kpackagetool6`)
+### Method 4: Install from Source (`kpackagetool6`)
 
 Install or upgrade the package directly from the cloned repository using KDE's native tool:
 
@@ -115,7 +126,7 @@ kpackagetool6 --type Plasma/Applet --install .
 kpackagetool6 --type Plasma/Applet --upgrade .
 ```
 
-### Method 4: Manual Deployment / Symlink
+### Method 5: Manual Deployment / Symlink
 
 ```bash
 mkdir -p ~/.local/share/plasma/plasmoids/
